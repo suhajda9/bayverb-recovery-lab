@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BayVerb · Recovery Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell header-inner">
+      <a href="/" class="brand" aria-label="BayVerb Recovery Lab"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>bayverb<span>.digital</span></a>
+      <span class="environment"><i></i> Sandbox · synthetic data</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">DEMO SERVICE COMPANY</p><h1>Missed-call recovery<br><em>operations lab.</em></h1><p>Run a real service workflow in a local sandbox. Each event updates the saved queue and simulated message outbox.</p></div>
+      <div class="clock-panel"><small>SIMULATED CLOCK · EASTERN TIME</small><strong id="clock">Loading…</strong><div class="clock-buttons"><button id="advance-day" class="outline">+24 hours</button><button id="advance-due" class="outline">Next reminder</button></div></div>
+    </section>
+
+    <section class="metrics" aria-label="Workflow metrics">
+      <article><span>Missed calls</span><strong id="m-calls">0</strong></article>
+      <article><span>Qualified routine requests</span><strong id="m-qualified">0</strong></article>
+      <article><span>Waiting for staff</span><strong id="m-pending">0</strong></article>
+      <article><span>Confirmed visits</span><strong id="m-confirmed">0</strong></article>
+      <article><span>Completed visits</span><strong id="m-completed">0</strong></article>
+      <article><span>Reminders sent</span><strong id="m-reminders">0</strong></article>
+    </section>
+
+    <section class="card connector-panel" aria-label="Provider connector test">
+      <div class="connector-top"><div><p class="eyebrow">INTEGRATIONS</p><h2>Twilio + Google Sheets</h2><p class="muted tiny">Run signed mock webhooks, message delivery callbacks and a workbook sync using a separate fictional scenario.</p></div><button class="primary" id="test-connectors">Run connector test</button></div>
+      <div id="connector-result" class="connector-result" hidden>
+        <div id="connector-stats" class="connector-stats" aria-live="polite"></div>
+        <div class="sheet-head"><h3>Mock workbook preview</h3><label for="sheet-tab" class="sr-only">Select workbook tab</label><select id="sheet-tab"></select></div>
+        <div class="table-wrap"><table><thead id="sheet-header"></thead><tbody id="sheet-body"></tbody></table></div>
+        <p id="connector-note" class="muted tiny"></p>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="card simulator">
+        <div class="card-head"><h2>Test events</h2><span class="tag">Local only</span></div>
+        <label for="caller">Fictional caller</label>
+        <select id="caller">
+          <option value="+15085550142">Maya · (508) 555-0142</option>
+          <option value="+15085550143">Jordan · (508) 555-0143</option>
+          <option value="+15085550144">Sam · (508) 555-0144</option>
+          <option value="+15085550145">Casey · (508) 555-0145</option>
+          <option value="+15085550146">Riley · (508) 555-0146</option>
+        </select>
+        <button id="missed-call" class="primary wide">Simulate missed call</button>
+        <p class="muted tiny">A missed call creates a staff alert. Customer texting requires an inbound service message.</p>
+        <label for="body">Incoming customer text</label>
+        <form id="sms-form"><textarea id="body" maxlength="500" rows="3" placeholder="SERVICE"></textarea><button class="primary wide" type="submit">Receive test SMS</button></form>
+        <div class="quick">
+          <button data-message="SERVICE">SERVICE</button>
+          <button data-message="Maya Collins">Name</button>
+          <button data-message="Franklin, MA">Town</button>
+          <button data-message="The upstairs heating is weak.">Repair</button>
+          <button data-message="REMIND YES">Reminder consent</button>
+          <button data-message="Wednesday morning">Time request</button>
+          <button data-message="CONFIRM YES">Confirm consent</button>
+          <button data-message="STOP">STOP</button>
+        </div>
+        <div class="section-rule"></div>
+        <h3>Run a full test</h3>
+        <p class="muted tiny">Each scenario submits the individual events through the engine. Select unused numbers for independent tests.</p>
+        <div class="scenario-buttons">
+          <button class="outline wide" data-scenario="routine">Routine · pending booking</button>
+          <button class="outline wide" data-scenario="followup">Stalled lead · reminder due</button>
+          <button class="outline wide" data-scenario="urgent">Urgent · no heat</button>
+          <button class="outline wide" data-scenario="safety">Safety · gas odor</button>
+        </div>
+        <button id="reset" class="danger-text">Reset synthetic records</button>
+      </aside>
+      <section class="card queue">
+        <div class="card-head"><h2>Dispatcher service queue</h2><span id="queue-count" class="tag">0 requests</span></div>
+        <p class="muted tiny">Select a request to review the intake, permission and status.</p>
+        <div id="leads" class="lead-list"></div>
+        <div id="lead-details" class="lead-details"></div>
+      </section>
+      <section class="card output">
+        <div class="card-head"><h2>Message outbox</h2><span class="tag">Simulated delivery</span></div>
+        <div class="filters"><button data-filter="all" class="active">All</button><button data-filter="sms">Customer SMS</button><button data-filter="staff">Staff alerts</button></div>
+        <div id="outbox" class="outbox" aria-live="polite"></div>
+      </section>
+      <section class="card activity">
+        <div class="card-head"><h2>Activity log</h2><span class="tag">Persistent records</span></div>
+        <div id="activity" class="activity-list"></div>
+      </section>
+    </section>
+    <p id="notice" role="status" class="notice" hidden></p>
+    <footer>BayVerb recovery lab · No live calls, messages, appointments or fees. All addresses, names, numbers and events are fictional.</footer>
+  </main>
+</body>
+</html>
