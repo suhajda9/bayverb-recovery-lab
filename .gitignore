@@ -1,0 +1,7 @@
+.lab-data/
+.env
+.env.*
+node_modules/
+.DS_Store
+*.pem
+*.key
